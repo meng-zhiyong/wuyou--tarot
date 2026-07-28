@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>无忧塔罗 · 韦特塔罗神秘学殿堂</title>
+<link rel="stylesheet" href="tarot_style.css">
+</head>
+<body>
+
+<!-- ===== 访问码验证 ===== -->
+<div id="accessGate" class="access-gate">
+  <div class="ag-stars"></div>
+  <div class="ag-content">
+    <div class="ag-symbol">🔮</div>
+    <h2 class="ag-title">无忧塔罗</h2>
+    <div class="ag-sub">WUYOU TAROT</div>
+    <div class="ag-desc">请输入访问码以开启占卜之旅</div>
+    <div class="ag-input-wrap">
+      <input type="text" id="accessCodeInput" class="ag-input" placeholder="WY-XXXX-XXXX" maxlength="12" autocomplete="off" spellcheck="false">
+      <button class="ag-btn" onclick="submitAccessCode()">验证并进入</button>
+    </div>
+    <div id="accessMsg" class="ag-msg"></div>
+    <div class="ag-hint">💡 访问码首次使用后将绑定至当前设备，不可转赠他人</div>
+    <div class="ag-contact">需要访问码？微信咨询：wuyou6699two</div>
+  </div>
+</div>
+
+<!-- ===== 封面启动页 ===== -->
+<div id="cover" class="cover-screen" style="display:none">
+  <div class="cover-bg"></div>
+  <div class="cover-stars"></div>
+  <div class="cover-ring"></div>
+  <div class="cover-content">
+    <div class="cover-title">无忧塔罗</div>
+    <div class="cover-en">WUYOU TAROT</div>
+    <div class="cover-sub">韦特塔罗神秘学殿堂</div>
+    <div class="cover-wechat">微信号：wuyou6699two</div>
+    <button class="cover-btn" onclick="enterApp()">开启占卜之旅</button>
+  </div>
+</div>
+
+<!-- ===== 主应用 ===== -->
+<div id="mainApp" class="app-wrap" style="display:none">
+
+  <!-- 顶部导航 -->
+  <header class="top-bar">
+    <span class="logo">🔮 无忧塔罗</span>
+    <span class="top-actions">
+      <button class="top-btn" onclick="showDailyCard()">每日一牌</button>
+    </span>
+  </header>
+
+  <!-- Tab 导航 -->
+  <nav class="tab-bar">
+    <button class="tab active" data-tab="card" onclick="switchTab('card')">🃏 牌意</button>
+    <button class="tab" data-tab="spread" onclick="switchTab('spread')">🔮 牌阵</button>
+    <button class="tab" data-tab="knowledge" onclick="switchTab('knowledge')">📜 知识</button>
+    <button class="tab" data-tab="books" onclick="switchTab('books')">📚 典籍</button>
+    <button class="tab" data-tab="cases" onclick="switchTab('cases')">📖 案例</button>
+  </nav>
+
+  <!-- 各 Tab 内容 -->
+  <main id="tabContent" class="tab-content">
+
+    <!-- 牌意解读 -->
+    <section id="secCard" class="section active">
+      <div class="sec-header">
+        <h2>🃏 78张牌意解读</h2>
+        <input type="text" id="cardSearch" class="search-input" placeholder="搜索牌名..." oninput="filterCards()">
+      </div>
+      <div class="card-grid" id="cardGrid"></div>
+      <!-- 牌详情弹窗 -->
+      <div id="cardModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-body" id="cardModalBody"></div>
+      </div>
+    </section>
+
+    <!-- 经典牌阵 -->
+    <section id="secSpread" class="section">
+      <div class="sec-header"><h2>🔮 经典牌阵</h2></div>
+      <div class="spread-list" id="spreadList"></div>
+      <!-- 牌阵抽牌区 -->
+      <div id="spreadArea" class="spread-area" style="display:none"></div>
+      <!-- 牌阵结果弹窗 -->
+      <div id="spreadModal" class="modal" onclick="closeSpreadModal(event)">
+        <div class="modal-body" id="spreadModalBody"></div>
+      </div>
+    </section>
+
+    <!-- 神秘学知识库 -->
+    <section id="secKnowledge" class="section">
+      <div class="sec-header"><h2>📜 神秘学知识库</h2></div>
+      <div class="knowledge-list" id="knowledgeList"></div>
+    </section>
+
+    <!-- 塔罗典籍 -->
+    <section id="secBooks" class="section">
+      <div class="sec-header"><h2>📚 塔罗典籍</h2></div>
+      <div class="books-list" id="booksList"></div>
+    </section>
+
+    <!-- 案例解析 -->
+    <section id="secCases" class="section">
+      <div class="sec-header"><h2>📖 经典案例解析</h2></div>
+      <div class="cases-list" id="casesList"></div>
+    </section>
+
+  </main>
+
+  <!-- 底部版权 -->
+  <footer class="footer">
+    答案不是唯一，而是现状形势下不加人力改变所得。© 无忧塔罗工作室
+  </footer>
+
+</div>
+
+<script src="tarot_data.js"></script>
+<script src="tarot_app.js"></script>
+</body>
+</html>
